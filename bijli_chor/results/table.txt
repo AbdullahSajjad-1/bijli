@@ -1,0 +1,11 @@
+Main results table: transformer only, 200 streets per row, 3 thieves, own QR
+[m,1] = version 1 model; [m,1,S^2] = with the loss column. score = 1.15 x median rule; score+conf adds (k - median)/se > 3
+nobody    30d | [m,1] score: caught 0/0 honest 1.02% | [m,1] score+conf: caught 0/0 honest 0.48% | [m,1,S^2] score: caught 0/0 honest 0.59% | [m,1,S^2] score+conf: caught 0/0 honest 0.08%
+scaled    30d | [m,1] score: caught 592/600 honest 0.92% | [m,1] score+conf: caught 584/600 honest 0.42% | [m,1,S^2] score: caught 595/600 honest 0.41% | [m,1,S^2] score+conf: caught 586/600 honest 0.04%
+ac_bypass 30d | [m,1] score: caught 179/600 honest 8.95% | [m,1] score+conf: caught 119/600 honest 4.72% | [m,1,S^2] score: caught 203/600 honest 9.46% | [m,1,S^2] score+conf: caught 129/600 honest 4.06%
+constant  30d | [m,1] score: caught 8/600 honest 1.12% | [m,1] score+conf: caught 6/600 honest 0.63% | [m,1,S^2] score: caught 5/600 honest 0.42% | [m,1,S^2] score+conf: caught 0/600 honest 0.03%
+mimic     30d | [m,1] score: caught 8/600 honest 1.04% framed 583 | [m,1] score+conf: caught 3/600 honest 0.52% framed 582 | [m,1,S^2] score: caught 3/600 honest 0.52% framed 584 | [m,1,S^2] score+conf: caught 0/600 honest 0.06% framed 583
+nobody     7d | [m,1] score: caught 0/0 honest 5.35% | [m,1] score+conf: caught 0/0 honest 0.31% | [m,1,S^2] score: caught 0/0 honest 5.68% | [m,1,S^2] score+conf: caught 0/0 honest 0.17%
+nobody    90d | [m,1] score: caught 0/0 honest 2.06% | [m,1] score+conf: caught 0/0 honest 2.05% | [m,1,S^2] score: caught 0/0 honest 0.01% | [m,1,S^2] score+conf: caught 0/0 honest 0.01%
+scaled     7d | [m,1] score: caught 585/600 honest 5.10% | [m,1] score+conf: caught 494/600 honest 0.21% | [m,1,S^2] score: caught 589/600 honest 5.29% | [m,1,S^2] score+conf: caught 486/600 honest 0.14%
+scaled    90d | [m,1] score: caught 597/600 honest 2.23% | [m,1] score+conf: caught 597/600 honest 2.21% | [m,1,S^2] score: caught 600/600 honest 0.04% | [m,1,S^2] score+conf: caught 600/600 honest 0.03%

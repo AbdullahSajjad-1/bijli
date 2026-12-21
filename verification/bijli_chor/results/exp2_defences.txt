@@ -1,0 +1,33 @@
+Experiment 2a: steady (kunda) theft, 3 thieves, alarm when a segment intercept leaves its honest range
+  G=1: honest intercept range -7.3% to -1.0% of segment load; thief segments lit 134/200 (67%), clean segments lit 0/0; all thieves inside lit segments on 134/200 streets; suspects 26.5 of 39.6 homes
+        false alarm on streets with no steady theft: nobody 0.0%, scaled 0.0%, ac_bypass 2.0%, mimic 0.0%
+  G=2: honest intercept range -9.0% to +1.2% of segment load; thief segments lit 103/364 (28%), clean segments lit 0/36; all thieves inside lit segments on 36/200 streets; suspects 10.2 of 39.6 homes
+        false alarm on streets with no steady theft: nobody 0.0%, scaled 0.0%, ac_bypass 2.5%, mimic 3.5%
+  G=4: honest intercept range -10.2% to +6.0% of segment load; thief segments lit 78/481 (16%), clean segments lit 0/319; all thieves inside lit segments on 10/200 streets; suspects 3.8 of 39.6 homes
+        false alarm on streets with no steady theft: nobody 0.0%, scaled 0.0%, ac_bypass 4.0%, mimic 11.0%
+  G=8: honest intercept range -11.4% to +13.1% of segment load; thief segments lit 77/544 (14%), clean segments lit 0/1056; all thieves inside lit segments on 10/200 streets; suspects 1.9 of 39.6 homes
+        false alarm on streets with no steady theft: nobody 0.0%, scaled 0.0%, ac_bypass 4.5%, mimic 14.5%
+Experiment 2b: one steady thief of a fixed size; share of streets where its segment lights up (thresholds from 2a)
+  theft = 0.5% of street load: G=1   0.0%  G=2   0.0%  G=4   0.0%  G=8   0.0%
+  theft = 1.0% of street load: G=1   0.0%  G=2   0.0%  G=4   0.0%  G=8   0.0%
+  theft = 2.0% of street load: G=1   0.5%  G=2   3.5%  G=4  11.5%  G=8  31.0%
+  theft = 3.0% of street load: G=1  86.0%  G=2  87.5%  G=4  79.0%  G=8  81.5%
+  theft = 5.0% of street load: G=1 100.0%  G=2 100.0%  G=4 100.0%  G=8  99.5%
+Experiment 2c: the score test (k_i > 1.15 x median) with segment meters, for both models
+  nobody    G=1: [m,1] caught 0/0, honest 1.02% | [m,1,S^2] caught 0/0, honest 0.59%
+  nobody    G=2: [m,1] caught 0/0, honest 0.10% | [m,1,S^2] caught 0/0, honest 0.01%
+  nobody    G=4: [m,1] caught 0/0, honest 0.00% | [m,1,S^2] caught 0/0, honest 0.00%
+  nobody    G=8: [m,1] caught 0/0, honest 0.00% | [m,1,S^2] caught 0/0, honest 0.00%
+  scaled    G=1: [m,1] caught 592/600, honest 0.92% | [m,1,S^2] caught 595/600, honest 0.41%
+  scaled    G=2: [m,1] caught 600/600, honest 0.05% | [m,1,S^2] caught 600/600, honest 0.00%
+  scaled    G=4: [m,1] caught 600/600, honest 0.00% | [m,1,S^2] caught 600/600, honest 0.00%
+  scaled    G=8: [m,1] caught 600/600, honest 0.00% | [m,1,S^2] caught 600/600, honest 0.00%
+  ac_bypass G=1: [m,1] caught 179/600, honest 8.95% | [m,1,S^2] caught 203/600, honest 9.46%
+  ac_bypass G=2: [m,1] caught 187/600, honest 7.39% | [m,1,S^2] caught 205/600, honest 8.15%
+  ac_bypass G=4: [m,1] caught 199/600, honest 5.78% | [m,1,S^2] caught 216/600, honest 7.39%
+  ac_bypass G=8: [m,1] caught 210/600, honest 4.00% | [m,1,S^2] caught 242/600, honest 5.89%
+  mimic     G=1: [m,1] caught 8/600, honest 1.04%, framed: other seg 0/0 same seg 583/584 | [m,1,S^2] caught 3/600, honest 0.52%, framed: other seg 0/0 same seg 584/584
+  mimic     G=2: [m,1] caught 27/600, honest 3.57%, framed: other seg 11/307 same seg 277/277 | [m,1,S^2] caught 30/600, honest 3.95%, framed: other seg 12/307 same seg 277/277
+  mimic     G=4: [m,1] caught 46/600, honest 3.75%, framed: other seg 9/466 same seg 118/118 | [m,1,S^2] caught 69/600, honest 5.32%, framed: other seg 13/466 same seg 118/118
+  mimic     G=8: [m,1] caught 66/600, honest 2.95%, framed: other seg 7/528 same seg 56/56 | [m,1,S^2] caught 126/600, honest 5.46%, framed: other seg 13/528 same seg 56/56
+python3 exp2_defences.py  106.67s user 14.66s system 88% cpu 2:16.90 total

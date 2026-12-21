@@ -1,0 +1,21 @@
+Experiment 1a: blind spots, 30 days, 200 streets, 3 thieves each
+  scaled     caught 592/600  honest flagged 67/7320 (0.92%)  framed neighbour flagged 0/0  mean misfit 1.07%
+  ac_bypass  caught 179/600  honest flagged 655/7317 (8.95%)  framed neighbour flagged 0/0  mean misfit 2.01%
+  constant   caught 8/600  honest flagged 82/7319 (1.12%)  framed neighbour flagged 0/0  mean misfit 1.07%
+  mimic      caught 8/600  honest flagged 653/7326 (8.91%)  framed neighbour flagged 583/584  mean misfit 1.08%
+Experiment 1b: largest error in dk = q_i^T h / ||q_i||^2 and dr = (I-P)h over 800 streets: 5.1e-13
+Experiment 1c: catch rate against the predicted score rise rho = dk_i / median(k), all four theft shapes pooled
+  rho in [  -inf,  0.00): caught    6/ 833 =   0.7%   (scale=0 ac_by=181 const=322 mimic=330)
+  rho in [  0.00,  0.05): caught   10/ 630 =   1.6%   (scale=0 ac_by=82 const=278 mimic=270)
+  rho in [  0.05,  0.10): caught    3/  72 =   4.2%   (scale=0 ac_by=72 const=0 mimic=0)
+  rho in [  0.10,  0.13): caught    4/  28 =  14.3%   (scale=0 ac_by=28 const=0 mimic=0)
+  rho in [  0.13,  0.16): caught    6/  31 =  19.4%   (scale=0 ac_by=31 const=0 mimic=0)
+  rho in [  0.16,  0.20): caught   12/  36 =  33.3%   (scale=0 ac_by=36 const=0 mimic=0)
+  rho in [  0.20,  0.30): caught   91/ 110 =  82.7%   (scale=43 ac_by=67 const=0 mimic=0)
+  rho in [  0.30,   inf): caught  655/ 660 =  99.2%   (scale=557 ac_by=103 const=0 mimic=0)
+Experiment 1d: catch rate against cos(angle between hidden energy h and q_i)
+  cos in [-1.0,  0.0): caught    6/ 833 =   0.7%
+  cos in [ 0.0,  0.2): caught  598/1384 =  43.2%
+  cos in [ 0.2,  0.4): caught  165/ 165 = 100.0%
+  cos in [ 0.4,  0.6): caught   18/  18 = 100.0%
+  rule "caught if rho > 0.15" agrees with the real flag rule for 96.7% of 2400 thieves

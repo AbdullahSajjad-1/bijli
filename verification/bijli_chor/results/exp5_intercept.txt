@@ -1,0 +1,4 @@
+Experiment 5: 100 real 30-day streets, unit-length columns, medians
+  [m, 1]      : intercept variance factor     44.2   cond    40.2
+  [m, 1, S^2] : intercept variance factor    293.3   cond   143.3
+  the meter and S^2 columns together reproduce the constant column with R^2 = 0.997

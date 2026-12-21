@@ -1,0 +1,2 @@
+IEEE 14-bus: 34 meters, 13 angles, threshold 38.9 (chi-squared 99%, 21 dof)
+  clean J = 15.72 | one meter tampered J = 2258.6 | stealthy a = Hc J = 15.72 (9 meters changed) | |(I - K)H| = 4.4e-14

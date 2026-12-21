@@ -1,0 +1,4 @@
+scaled     30d caught 592/600  honest flagged 67/7320 (0.92%)  framed neighbours flagged 0/0  median misfit 1.1%  median share of street energy stolen 2.6%
+ac_bypass  30d caught 179/600  honest flagged 655/7317 (8.95%)  framed neighbours flagged 0/0  median misfit 1.9%  median share of street energy stolen 2.1%
+constant   30d caught 8/600  honest flagged 82/7319 (1.12%)  framed neighbours flagged 0/0  median misfit 1.1%  median share of street energy stolen 3.1%
+mimic      30d caught 8/600  honest flagged 653/7326 (8.91%)  framed neighbours flagged 583/584  median misfit 1.1%  median share of street energy stolen 3.2%

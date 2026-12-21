@@ -1,0 +1,6 @@
+Experiment 2d: one steady thief; loss law known to within +-err; threshold = 99.5th percentile of honest segments (seed 2)
+  err +-10% G=1: honest range -0.54% to +0.67% | 0.5%: found  23.5% | 1.0%: found  89.0% | 2.0%: found 100.0% | 3.0%: found 100.0%
+  err +-10% G=8: honest range -0.55% to +0.54% | 0.5%: found 100.0% (clean segs lit 0.9%) | 1.0%: found 100.0% (clean segs lit 1.1%) | 2.0%: found 100.0% (clean segs lit 0.9%) | 3.0%: found 100.0% (clean segs lit 0.5%)
+  err +-25% G=1: honest range -1.02% to +1.09% | 0.5%: found  13.5% | 1.0%: found  42.0% | 2.0%: found  96.0% | 3.0%: found 100.0%
+  err +-25% G=8: honest range -1.16% to +1.09% | 0.5%: found 100.0% (clean segs lit 0.4%) | 1.0%: found 100.0% (clean segs lit 0.7%) | 2.0%: found 100.0% (clean segs lit 0.8%) | 3.0%: found 100.0% (clean segs lit 0.4%)
+python3 exp2d_known_loss.py  30.79s user 1.28s system 97% cpu 32.763 total

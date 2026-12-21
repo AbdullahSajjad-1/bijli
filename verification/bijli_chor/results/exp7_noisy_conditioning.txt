@@ -1,0 +1,12 @@
+Experiment 7: one real 30-day street (40 homes), 1% noise on the transformer reading, 20 draws per row (medians)
+        e   cond(M) |  k0: own QR  normal eq  std error | k0+k1: own QR  normal eq
+    1e+00   8.9e+01 |     2.8e-02    2.8e-02    5.1e-02 |       1.8e-02    1.8e-02
+    1e-01   4.6e+02 |     2.7e-01    2.7e-01    5.1e-01 |       1.9e-02    1.9e-02
+    1e-02   4.8e+03 |     2.7e+00    2.7e+00    5.1e+00 |       1.9e-02    1.9e-02
+    1e-03   4.8e+04 |     2.7e+01    2.7e+01    5.1e+01 |       1.9e-02    1.9e-02
+    1e-04   4.8e+05 |     2.7e+02    2.7e+02    5.1e+02 |       1.9e-02    1.9e-02
+    1e-05   4.8e+06 |     2.7e+03    2.7e+03    5.1e+03 |       1.9e-02    1.9e-02
+    1e-06   4.8e+07 |     2.7e+04    2.7e+04    5.1e+04 |       1.9e-02    1.9e-02
+    1e-07   4.8e+08 |     2.7e+05    5.7e+05    5.1e+05 |       1.9e-02    3.0e-02
+  Read: with noise, k0 is lost by ANY method once the twins are ~99% alike: both errors are the size of the standard error.
+  The pair k0 + k1 stays as accurate as for distinct homes. The normal equations add rounding error on top only at the extreme.

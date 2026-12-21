@@ -1,0 +1,5 @@
+Experiment 8: theft-free streets (size 0), loss law known to within +-err, thresholds from seed-2 honest streets
+  err +-10% G=1: segments alarmed  1.0%   streets with at least one alarm  1.0%
+  err +-10% G=8: segments alarmed  1.2%   streets with at least one alarm  8.0%
+  err +-25% G=1: segments alarmed  0.5%   streets with at least one alarm  0.5%
+  err +-25% G=8: segments alarmed  0.4%   streets with at least one alarm  3.5%

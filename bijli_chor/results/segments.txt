@@ -1,0 +1,18 @@
+The score test (k_i > 1.15 x median) with G protected segment meters, block least squares, own QR
+200 streets, 3 thieves each, 30 days. G = 1 is the transformer alone.
+  nobody    G=1: [m,1] caught 0/0, honest 1.02% | [m,1,S^2] caught 0/0, honest 0.59%
+  nobody    G=2: [m,1] caught 0/0, honest 0.10% | [m,1,S^2] caught 0/0, honest 0.01%
+  nobody    G=4: [m,1] caught 0/0, honest 0.00% | [m,1,S^2] caught 0/0, honest 0.00%
+  nobody    G=8: [m,1] caught 0/0, honest 0.00% | [m,1,S^2] caught 0/0, honest 0.00%
+  scaled    G=1: [m,1] caught 592/600, honest 0.92% | [m,1,S^2] caught 595/600, honest 0.41%
+  scaled    G=2: [m,1] caught 600/600, honest 0.05% | [m,1,S^2] caught 600/600, honest 0.00%
+  scaled    G=4: [m,1] caught 600/600, honest 0.00% | [m,1,S^2] caught 600/600, honest 0.00%
+  scaled    G=8: [m,1] caught 600/600, honest 0.00% | [m,1,S^2] caught 600/600, honest 0.00%
+  ac_bypass G=1: [m,1] caught 179/600, honest 8.95% | [m,1,S^2] caught 203/600, honest 9.46%
+  ac_bypass G=2: [m,1] caught 187/600, honest 7.39% | [m,1,S^2] caught 205/600, honest 8.15%
+  ac_bypass G=4: [m,1] caught 199/600, honest 5.78% | [m,1,S^2] caught 216/600, honest 7.39%
+  ac_bypass G=8: [m,1] caught 210/600, honest 4.00% | [m,1,S^2] caught 242/600, honest 5.89%
+  mimic     G=1: [m,1] caught 8/600, honest 1.04%, framed: other seg 0/0 same seg 583/584 | [m,1,S^2] caught 3/600, honest 0.52%, framed: other seg 0/0 same seg 584/584
+  mimic     G=2: [m,1] caught 27/600, honest 3.57%, framed: other seg 11/307 same seg 277/277 | [m,1,S^2] caught 30/600, honest 3.95%, framed: other seg 12/307 same seg 277/277
+  mimic     G=4: [m,1] caught 46/600, honest 3.75%, framed: other seg 9/466 same seg 118/118 | [m,1,S^2] caught 69/600, honest 5.32%, framed: other seg 13/466 same seg 118/118
+  mimic     G=8: [m,1] caught 66/600, honest 2.95%, framed: other seg 7/528 same seg 56/56 | [m,1,S^2] caught 126/600, honest 5.46%, framed: other seg 13/528 same seg 56/56

@@ -1,0 +1,3 @@
+AC bypass, 30 days, 200 streets: 7317 honest homes, 8.95% wrongly flagged
+  pushed up by more than 5% by the stolen AC load: 98% of the wrongly flagged, 28% of the rest
+  median push: flagged +23.2%, not flagged +1.0%

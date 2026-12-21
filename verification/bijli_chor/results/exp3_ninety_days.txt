@@ -1,0 +1,10 @@
+Experiment 3: 200 streets per row; "spread" = median std of honest homes' score/median
+  nobody  loss grows with load model one score        | 30d: caught 0/0, honest flagged 1.02%, spread 0.045 | 90d: caught 0/0, honest flagged 2.06%, spread 0.029
+  nobody  loss flat 4%         model one score        | 30d: caught 0/0, honest flagged 0.49%, spread 0.038 | 90d: caught 0/0, honest flagged 0.00%, spread 0.020
+  nobody  loss grows with load model one score + S^2  | 30d: caught 0/0, honest flagged 0.59%, spread 0.040 | 90d: caught 0/0, honest flagged 0.01%, spread 0.022
+  nobody  loss grows with load model score per month  | 30d: caught 0/0, honest flagged 1.02%, spread 0.045 | 90d: caught 0/0, honest flagged 0.24%, spread 0.061
+  scaled  loss grows with load model one score        | 30d: caught 592/600, honest flagged 0.92%, spread 0.043 | 90d: caught 597/600, honest flagged 2.23%, spread 0.031
+  scaled  loss flat 4%         model one score        | 30d: caught 594/600, honest flagged 0.30%, spread 0.038 | 90d: caught 600/600, honest flagged 0.01%, spread 0.020
+  scaled  loss grows with load model one score + S^2  | 30d: caught 595/600, honest flagged 0.41%, spread 0.040 | 90d: caught 600/600, honest flagged 0.04%, spread 0.021
+  scaled  loss grows with load model score per month  | 30d: caught 592/600, honest flagged 0.92%, spread 0.043 | 90d: caught 592/600, honest flagged 0.27%, spread 0.060
+python3 exp3_ninety_days.py  41.82s user 4.53s system 100% cpu 46.207 total

@@ -1,0 +1,7 @@
+Blind spots: 30 days, 200 streets, 3 thieves each, score rule, own QR
+  scaled     caught 592/600  honest flagged 67/7320 (0.92%)  framed neighbour flagged 0/0  mean misfit 1.07%
+  ac_bypass  caught 179/600  honest flagged 655/7317 (8.95%)  framed neighbour flagged 0/0  mean misfit 2.01%
+  constant   caught 8/600  honest flagged 82/7319 (1.12%)  framed neighbour flagged 0/0  mean misfit 1.07%
+  mimic      caught 8/600  honest flagged 653/7326 (8.91%)  framed neighbour flagged 583/584  mean misfit 1.08%
+Largest error in dk = q_i^T h / |q_i|^2 and dr = (I - P) h over 800 streets: 3.2e-13
+Rule "caught if rho > 0.15" agrees with the real flag rule for 96.7% of 2400 thieves

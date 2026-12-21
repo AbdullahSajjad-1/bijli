@@ -1,0 +1,6 @@
+Steady-theft alarm: one steady thief per street, loss law known to within +-err, own QR per segment
+Threshold: 99.5th percentile of honest segments on separate calibration streets
+  err +-10% G=1: 0.5%: found  23.5% | 1.0%: found  89.0% | 2.0%: found 100.0% | 3.0%: found 100.0% | false alarms: 1.0% of segments, 1.0% of streets
+  err +-10% G=8: 0.5%: found 100.0% | 1.0%: found 100.0% | 2.0%: found 100.0% | 3.0%: found 100.0% | false alarms: 1.2% of segments, 8.0% of streets
+  err +-25% G=1: 0.5%: found  13.5% | 1.0%: found  42.0% | 2.0%: found  96.0% | 3.0%: found 100.0% | false alarms: 0.5% of segments, 0.5% of streets
+  err +-25% G=8: 0.5%: found 100.0% | 1.0%: found 100.0% | 2.0%: found 100.0% | 3.0%: found 100.0% | false alarms: 0.4% of segments, 3.5% of streets
