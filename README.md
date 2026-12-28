@@ -3,6 +3,8 @@
 Finding electricity theft with least squares, and proving which thefts no meter check can see.
 A Linear Algebra course project.
 
+Live demo, nothing to install: https://bijli-chor.vercel.app
+
 A transformer meter measures what a whole street draws; each house meter reports its own share.
 Every half-hour gives one linear equation, so a month gives 1,440 equations in 41 unknowns (one
 honesty score per house plus fixed loss). We solve them by least squares with our own Householder QR,
@@ -19,7 +21,7 @@ python -m unittest                   # 33 tests
 python demo.py                       # the demo in the terminal
 streamlit run app.py                 # the demo in the browser: http://localhost:8501
 python experiments.py all            # every results table, saved to bijli_chor/results/
-python figures.py                    # the report's figures, into bijli_chor/figures/
+python figures.py                    # the report's Figures 2 to 5, into bijli_chor/figures/
 ```
 
 ## Layout
@@ -27,6 +29,7 @@ python figures.py                    # the report's figures, into bijli_chor/fig
 | Folder | What it holds |
 |---|---|
 | `bijli_chor/` | The system: own linear algebra (no `np.linalg`), simulation, detector, defences, grid act, app, experiments, tests. See [bijli_chor/README.md](bijli_chor/README.md). |
+| `bijli_chor_web/` | The same demo as a website: a page and one Python function that runs the code in `bijli_chor/`. See [bijli_chor_web/README.md](bijli_chor_web/README.md). |
 | `data/precon_half/` | Half-hourly usage of 41 homes in Pakistan, averaged from the per-minute PRECON data. |
 | `data/grid/case14.m` | IEEE 14-bus test case from MATPOWER. |
 | `verification/` | Independent check scripts that rerun the experiments with NumPy's own solvers. |

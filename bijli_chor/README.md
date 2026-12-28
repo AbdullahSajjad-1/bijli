@@ -2,15 +2,17 @@
 
 Finds electricity theft on one transformer from smart-meter readings with least squares, and shows which thefts no residual or score test can see. Household usage is real (PRECON, 41 homes in Pakistan); the theft, line losses, noise and segment meters are simulated.
 
-The maths needs only Python 3.9+ and NumPy. The browser app also needs Streamlit, and the figures matplotlib (`pip install -r requirements.txt` installs all three); on this Mac they are already installed in `.venv/`. Run everything from this folder, with `../data/` next to it.
+The maths needs only Python 3.9+ and NumPy. The browser app also needs Streamlit, and the figures matplotlib (`pip install -r requirements.txt` installs all three). Run everything from this folder, with `../data/` next to it.
+
+The same demo is on the web, with nothing to install: https://bijli-chor.vercel.app (its code is in `../bijli_chor_web/`).
 
 ```
-.venv/bin/streamlit run app.py   # the live demo in the browser: http://localhost:8501
-python3 -m unittest          # 26 concept checks, under 1 second (the 7 app checks run with .venv/bin/python)
+streamlit run app.py         # the live demo in the browser: http://localhost:8501
+python3 -m unittest          # 33 checks, about 7 seconds (without Streamlit, the 26 concept checks run)
 python3 demo.py              # the same demo in the terminal, under 1 second
 python3 demo.py --seed 7     # the same on another street
 python3 experiments.py all   # every results table in the report, a few minutes
-python3 figures.py           # the report's Figures 1 to 4, into figures/
+python3 figures.py           # the report's Figures 2 to 5, into figures/
 python3 grid_act.py          # the IEEE 14-bus closing act alone
 ```
 
@@ -26,8 +28,9 @@ python3 grid_act.py          # the IEEE 14-bus closing act alone
 | `defences.py` | Computed line loss, segment meters solved block by block, the steady-theft alarm. | 13, 14, 15 |
 | `grid_act.py` | IEEE 14-bus DC state estimation, chi-squared alarm (own incomplete gamma, no SciPy), stealthy attack a = Hc. | 17 |
 | `experiments.py` | Reruns every experiment in the report with this code and saves the tables to `results/` (plus `curve.npy` and `conditioning.npy` for the figures). | all |
-| `figures.py` | Draws the report's Figures 1 to 4 from this code and `results/`, into `figures/`. `figures/app_act1.png` is a screenshot of the app. | |
-| `scenarios.py` | One real street and the planted thefts behind the demo, shared by `demo.py` and `app.py`. | |
+| `figures.py` | Draws the report's Figures 2 to 5 from this code and `results/`, into `figures/`, with the fonts in `fonts/`. `figures/fig1_app.png` is a screenshot of the website. | |
+| `scenarios.py` | One real street and the planted thefts behind the demo, shared by `demo.py`, `app.py` and the website. | |
+| `explain.py` | Words the answer after Solve for `app.py` and the website: who was caught, and if nobody was, why not and what would catch the thief. | |
 | `demo.py` | The three acts, the perfect crime and the grid slide, in the terminal. | |
 | `app.py` | The same demo in the browser (Streamlit): six sections, each with its own controls, a Solve button, charts with error bars and hover tooltips, a table view, and a short note on the linear algebra. | all |
 | `tests/` | `test_app.py` opens every section of the app headlessly and presses Solve. The rest are concept checks: the 3-house example, QᵀQ = I, QR = M, Mᵀr = 0, P² = P, perfect crime gives k = 1, a steady theft changes no score, a copied load moves only the neighbour's score, the Δk formula equals a refit, standard errors, SVD twins, block least squares, (I − K)H = 0, chi-squared quantiles. | |

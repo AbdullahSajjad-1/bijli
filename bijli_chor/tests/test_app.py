@@ -41,7 +41,7 @@ class App(unittest.TestCase):
 
     def test_act2_both_smart_thefts(self):
         at = self.run_section(2, 'a2_button')
-        self.assertTrue(any('not caught' in w.value for w in at.warning))           # steady load: hidden
+        self.assertTrue(any('not caught' in w.value and '**Why:**' in w.value for w in at.warning))      # steady load: hidden, and why
         at.radio(key='a2_kind').set_value("Hides a load shaped like a neighbour's").run()
         at.button(key='a2_button').click().run()
         self.assertFalse(at.exception)
@@ -49,7 +49,7 @@ class App(unittest.TestCase):
 
     def test_act3_protected_meters(self):
         at = self.run_section(3, 'a3_button')
-        self.assertTrue(any('found**' in s.value for s in at.success))
+        self.assertTrue(any('Thief found on segment' in s.value for s in at.success))
         for kind in ('Copied neighbour on another segment', 'Copied neighbour on the same segment'):
             at.radio(key='a3_kind').set_value(kind).run()
             at.button(key='a3_button').click().run()
@@ -57,7 +57,7 @@ class App(unittest.TestCase):
 
     def test_perfect_crime(self):
         at = self.run_section(4, 'pc_button')
-        self.assertTrue(any('nobody can be flagged' in e.value for e in at.error))
+        self.assertTrue(any('nobody can be flagged' in e.value and '**Why:**' in e.value for e in at.error))
 
     def test_grid_finale(self):
         at = self.run_section(5)

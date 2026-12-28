@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Bijli Chor</title>
+    <meta name="description" content="Finding electricity theft with least squares, and proving which thefts no meter check can see." />
+    <meta name="theme-color" content="#141b26" />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='5' fill='%23141b26'/><path d='M18 4 8 18h6l-2 10 12-15h-7z' fill='%23fb923c'/></svg>" />
+    <link rel="preload" href="/fonts/IBMPlexSans-Regular.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/IBMPlexSansCondensed-SemiBold.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/start.json" as="fetch" crossorigin />
+    <link rel="modulepreload" href="/charts.js" />
+    <link rel="stylesheet" href="/style.css" />
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <header class="top">
+      <div>
+        <h1>Bijli Chor</h1>
+        <p class="lede">Finding electricity theft with least squares, and proving which thefts no meter check can see.</p>
+      </div>
+      <form id="street-form" class="street">
+        <label for="seed">Street number</label>
+        <div class="street-row">
+          <input id="seed" type="number" inputmode="numeric" min="0" max="99999" step="1" value="2026" required aria-describedby="street-note" />
+          <button type="button" id="random" class="quiet">Pick a random street</button>
+        </div>
+        <p id="street-note" class="note">Each number picks a different 30-day window of the real PRECON homes.</p>
+      </form>
+    </header>
+    <dl class="facts" id="facts"></dl>
+    <nav id="tabs" aria-label="Sections"></nav>
+    <main id="main" tabindex="-1"></main>
+    <footer>
+      <p id="source"></p>
+      <p>Household data: PRECON (LUMS). Grid data: IEEE 14-bus (MATPOWER). Every solve uses our own Householder QR, running in Python on the server.</p>
+    </footer>
+    <div id="tip" role="presentation" hidden></div>
+    <noscript>This demo needs JavaScript.</noscript>
+  </body>
+</html>

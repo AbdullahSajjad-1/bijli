@@ -135,7 +135,7 @@ def blindspots():
                 f'  framed neighbour flagged {q[4]:.0f}/{q[5]:.0f}  mean misfit {100*q[6]/q[7]:.2f}%')
             worst = max(worst, w); curve += c
     C = np.array(curve)[:, 1:]
-    np.save(os.path.join(RESULTS, 'curve.npy'), np.array(curve))     # shape, predicted rise rho, caught: for Figure 2
+    np.save(os.path.join(RESULTS, 'curve.npy'), np.array(curve))     # shape, predicted rise rho, caught: for Figure 3
     out(f'Largest error in dk = q_i^T h / |q_i|^2 and dr = (I - P) h over {4 * STREETS} streets: {worst:.1e}')
     out(f'Rule "caught if rho > 0.15" agrees with the real flag rule for {100*np.mean((C[:, 0] > .15) == C[:, 1]):.1f}% '
         f'of {len(C)} thieves')
@@ -183,7 +183,7 @@ def conditioning():
         out(f'  {e:7.0e} {cond:8.1e} {e_qr:9.1e} {e_ne} | {q[0]:8.1e} {q[1]:8.1e} {q[2]:10.1e}')
     out('Read: on exact data QR keeps ~8 more digits. With noise, house 0 alone is lost by any method once the')
     out('two homes are ~99% alike; the pair\'s combined score stays accurate. Twins need the SVD warning.')
-    np.save(os.path.join(RESULTS, 'conditioning.npy'), np.array(table_rows))   # for Figure 3
+    np.save(os.path.join(RESULTS, 'conditioning.npy'), np.array(table_rows))   # for Figure 5
     out.save()
 
 

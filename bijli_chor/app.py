@@ -16,6 +16,8 @@ import streamlit as st
 
 from scenarios import DemoStreet, detect, calibrate_alarm, protect, perfect_crime
 from linalg_core import lstsq, apply_qt
+import explain
+from explain import pct_above_median
 import grid_act
 
 # Colours: categorical slots 1-3 of the validated reference palette (identity), one status colour
@@ -68,10 +70,6 @@ def house_picker(label, S, default, key, exclude=()):
     options = [i for i in range(S.H) if i not in exclude]
     default = default if default in options else options[0]
     return st.selectbox(label, options, index=options.index(default), format_func=lambda i: S.names[i], key=key)
-
-
-def flag_list(S, flagged):
-    return ', '.join(S.names[i] for i in sorted(flagged)) or 'nobody'
 
 
 def house_frame(S, values, roles, flagged, se=None):
@@ -136,27 +134,13 @@ def show_house_chart(df, y_title, caption=':red[▼] flagged by the rule. Hover 
         st.dataframe(df[cols].rename(columns={'value': y_title}), hide_index=True, width='stretch')
 
 
-def verdict_box(S, flagged, thief, neighbour=None, extra=''):
-    flagged = set(int(i) for i in flagged)
-    caught = thief in flagged
-    framed = neighbour is not None and neighbour in flagged
-    others = flagged - {thief, neighbour}
-    parts = [f'Thief {S.names[thief]} **{"caught" if caught else "not caught"}**.']
-    if neighbour is not None:
-        parts.append(f'Neighbour {S.names[neighbour]} **{"wrongly flagged" if framed else "cleared"}**.')
-    if others:
-        parts.append(f'Also flagged by chance: {flag_list(S, others)}.')
-    text = ' '.join(parts) + (' ' + extra if extra else '')
-    if caught and not framed:
-        st.success(text, icon=':material/check_circle:')
-    elif framed:
-        st.error(text, icon=':material/gpp_bad:')
-    else:
-        st.warning(text, icon=':material/visibility_off:')
-
-
-def pct_above_median(scores):
-    return 100 * (scores / np.median(scores) - 1)
+def verdict_box(v):
+    """The answer, and when the thief got away, why and what would catch it (worded in explain.py)."""
+    parts = [f'**{v["title"]}**. {v["text"]}'.strip()]
+    if 'why' in v:
+        parts += [f'**Why:** {v["why"]}', f'**What would catch it:** {v["fix"]}']
+    box, icon = {'good': (st.success, 'check_circle'), 'bad': (st.error, 'gpp_bad'), 'unseen': (st.warning, 'visibility_off')}[v['kind']]
+    box('\n\n'.join(parts), icon=f':material/{icon}:')
 
 
 # ---------------------------------------------------------------------------------------------
@@ -293,7 +277,7 @@ elif act == ACTS[1]:
             med = np.median(o.fit.scores)
             df = house_frame(S, pct_above_median(o.fit.scores), {thief: 'Thief'}, set(o.fit.flagged.tolist()),
                              se=100 * o.fit.se / med)
-            verdict_box(S, o.fit.flagged, thief)
+            verdict_box(explain.naive(S, o, thief, shown, twin))
             m1, m2, m3 = st.columns(3)
             m1.metric('Thief\'s score above the median', f'{df.value[thief]:+.0f}%',
                       help=f'Theory (concept 11) predicted {100 * o.rho[thief]:+.0f}%.')
@@ -340,27 +324,18 @@ elif act == ACTS[2]:
     with right:
         o = detect(S, theft, thief, neighbour, strength, check_twins=False)
         roles = {thief: 'Thief'} | ({neighbour: 'Copied neighbour'} if neighbour is not None else {})
-        st.markdown('**Before solving: what theory says each score can do.** The rise of score i is '
+        if solved:
+            verdict_box(explain.smart(S, o, thief, neighbour, strength))
+            show_house_chart(house_frame(S, pct_above_median(o.fit.scores), roles, set(o.fit.flagged.tolist()),
+                                         se=100 * o.fit.se / np.median(o.fit.scores)), 'Score above the street median (%)')
+        else:
+            st.info('Press **Solve** to see whether the detector agrees with the theory below.', icon=':material/hourglass_top:')
+        st.markdown('**What theory predicts for each score.** The rise of score i is '
                     'Δk_i = q_iᵀh / ‖q_i‖², where h is the stolen energy and q_i is the part of house i\'s usage '
                     'that no other column explains (Frisch–Waugh–Lovell).')
         show_house_chart(house_frame(S, 100 * o.rho, roles, set()), 'Predicted rise (%)',
-                         caption='Theory only: no data has been fitted yet. Hover a bar for its number.',
+                         caption='Theory only: this chart uses no fitted data. Hover a bar for its number.',
                          threshold_label='a rise above 15% would be flagged')
-        if solved:
-            st.markdown('**After solving.**')
-            extra = ''
-            if theft == 'constant':
-                base = detect(S, 'none', thief, check_twins=False)
-                extra = (f'The fixed-loss term rose by {o.fit.fixed_loss - base.fit.fixed_loss:.2f} kW, almost exactly the '
-                         f'stolen {strength * S.mean_use(thief):.2f} kW: it was booked as line loss.')
-            else:
-                extra = 'Least squares cannot tell the two causes apart: both give the same vector.'
-            verdict_box(S, o.fit.flagged, thief, neighbour, extra)
-            med = np.median(o.fit.scores)
-            show_house_chart(house_frame(S, pct_above_median(o.fit.scores), roles, set(o.fit.flagged.tolist()),
-                                         se=100 * o.fit.se / med), 'Score above the street median (%)')
-        else:
-            st.info('Press **Solve** to see whether the detector agrees with the theory.', icon=':material/hourglass_top:')
     with st.expander('The linear algebra in this act'):
         st.markdown('- **Why a steady load is invisible (concept 12).** The hook adds c·**1** to t. The all-ones vector is '
                     'itself a column of M, so least squares moves only the fixed-loss term by c: '
@@ -405,18 +380,7 @@ elif act == ACTS[3]:
             res = protect(S, theft, thief, neighbour, strength, loss_err, alarm)
             seg = S.seg_of[thief]
             flagged = set(res.flagged.tolist())
-            found = seg in res.lit
-            others_lit = [s for s in res.lit if s != seg]
-            if theft == 'constant':
-                text = (f'Steady thief **{"found" if found else "not found"}** on segment {seg + 1}: '
-                        f'suspects narrowed to {len(S.groups[seg])} homes.'
-                        + (f' Other segments lit: {len(others_lit)}.' if others_lit else ' No other segment lit.'))
-                (st.success if found and not others_lit else st.warning)(text, icon=':material/search:')
-            else:
-                extra = (f'Alarm on the thief\'s segment {"rang" if found else "stayed silent"}.')
-                if 'same' in kind:
-                    extra += ' This is the honest limit: the copied load lies in a column of the same block, so no test can see it.'
-                verdict_box(S, flagged, thief, neighbour, extra)
+            verdict_box(explain.protected(S, res, thief, neighbour, strength, alarm.threshold, loss_err))
             sdf = pd.DataFrame({'segment': [f'Segment {s + 1}' for s in range(G)],
                                 'share': np.round(100 * res.shares, 2),
                                 'homes': [', '.join(S.names[i] for i in g) for g in S.groups],
@@ -474,10 +438,7 @@ elif act == ACTS[4]:
                     'still adds up. Press **Solve**.', icon=':material/hourglass_top:')
         else:
             o = perfect_crime(S, thief, neighbour, share)
-            dev = np.abs(o.exact.k[:S.H] - 1).max()
-            st.error(f'With exact data every score is 1 to within {dev:.0e}: nobody can be flagged. '
-                     f'{S.names[neighbour]} pays for **{o.kwh:,.0f} kWh** of {S.names[thief]}\'s electricity in 30 days.',
-                     icon=':material/gpp_bad:')
+            verdict_box(explain.perfect(S, o, thief, neighbour))
             med = np.median(o.fit.scores)
             st.markdown('**With real noise and line loss:**')
             show_house_chart(house_frame(S, pct_above_median(o.fit.scores), {thief: 'Thief', neighbour: 'Copied neighbour'},
@@ -519,6 +480,8 @@ else:
         (c.error if g['J_stealth'] > g['threshold'] else c.warning)(
             'ALARM' if g['J_stealth'] > g['threshold'] else 'Silent: estimate moved, alarm unchanged',
             icon=':material/visibility_off:')
+        s = explain.stealth(g, bus)
+        st.markdown(f'**Why the stealthy attack is not caught:** {s["why"]}\n\n**What would catch it:** {s["fix"]}')
         st.caption(f"Alarm threshold {g['threshold']:.1f} (χ², 99%, {g['dof']} degrees of freedom). "
                    f"The stealthy attack moved the estimate by {g['state_shift']:.2f} rad and changed the residual by "
                    f"{g['residual_change']:.0e}. ‖(I − K)H‖ = {g['hat_check']:.0e}.")
